@@ -113,3 +113,29 @@
         </div>
       </div>
     </div>
+
+<script>
+      // Select all accordion headers
+      const headers = document.querySelectorAll(".accordion-header");
+
+      headers.forEach(header => {
+        header.addEventListener("click", () => {
+          const item = header.parentElement;
+          const content = header.nextElementSibling;
+
+          // Close all items first (only one open at a time)
+          document.querySelectorAll(".accordion-item").forEach(i => {
+            i.classList.remove("active");
+            i.querySelector(".accordion-content").style.maxHeight = 0;
+          });
+
+          // Toggle the clicked one
+          if (!item.classList.contains("active")) {
+            item.classList.add("active");
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
